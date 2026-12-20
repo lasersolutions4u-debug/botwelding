@@ -1,0 +1,49 @@
+# EUCHIO · BotWelding
+
+> EUCHIO BotWelding is a collaborative welding robot site. Primary products are GCR5-910-W and GCR10-1300-W cobot stations. Teaching-free industrial welding robots and FMW-E handheld fiber laser welders are supporting lines. Operator: Jinan Euchio Machinery Co., Ltd., Jinan, Shandong, China.
+
+This site is the English B2B catalogue for botwelding.com. Specifications below come from EUCHIO product sheets for the GCR cobot stations, teaching-free industrial cells, and FMW-E laser welders.
+
+## Primary products
+
+- [Collaborative welding robot stations](https://botwelding.com/products/collaborative-welding-robot/): GCR5 and GCR10 cobot welding packages
+- [GCR5-910-W collaborative welding robot](https://botwelding.com/products/gcr5-910-w/): 5 kg payload, 917 mm reach, ±0.02 mm, IP54
+- [GCR10-1300-W collaborative welding robot](https://botwelding.com/products/gcr10-1300-w/): 10 kg payload, 1300 mm reach, ±0.03 mm, IP65, 500 A station
+
+## Supporting products
+
+- [Teaching-free industrial welding robot](https://botwelding.com/products/teaching-free-welding-robot/): 12 kg, 2010 mm, 3D vision, rail or gantry
+- [Air-cooled handheld laser welder](https://botwelding.com/products/air-cooled-laser-welder/): FMW-E31 to E61, up to 700–1800 W, air cooled, 220 V
+- [Water-cooled handheld laser welder](https://botwelding.com/products/water-cooled-laser-welder/): FMW-E15 to E35, 1200–3000 W, Raycus sources
+
+## Key specs
+
+- Cobot station materials: carbon steel and stainless steel
+- GCR10 documented thickness: 3–30 mm, bevel above 12 mm
+- Teaching-free vision accuracy: ≤0.5 mm
+- Ground-rail parts: width ≤1.4 m, height ≤500 mm
+- Air-cooled laser typical thickness: under 6 mm, material dependent
+- Water-cooled laser typical thickness: under 7 mm, material dependent
+
+## Guides
+
+- [What is a collaborative welding robot?](https://botwelding.com/guides/what-is-collaborative-welding-robot/)
+- [Cobot vs industrial welding robot](https://botwelding.com/guides/cobot-vs-industrial-welding-robot/)
+- [How to choose a collaborative welding robot](https://botwelding.com/guides/how-to-choose-welding-robot/)
+- [Teaching-free welding robot](https://botwelding.com/guides/teaching-free-welding-robot/)
+- [Handheld laser welding machine](https://botwelding.com/guides/handheld-laser-welding-machine/)
+- [Air-cooled vs water-cooled laser welder](https://botwelding.com/guides/air-cooled-vs-water-cooled-laser-welder/)
+
+## Contact
+
+- Email: sales@botwelding.com
+- Phone: +86 186 1558 4520
+- WhatsApp: +86 186 1558 4502
+- Address: Jinan, Shandong, China
+
+## Related sites
+
+- https://www.euchio.com
+- https://gasmixtech.com
+- https://deburringtech.com
+- https://smart-hoist.com
