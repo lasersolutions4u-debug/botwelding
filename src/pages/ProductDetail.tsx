@@ -3,6 +3,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/JsonLd'
 import { PageMeta } from '../components/PageMeta'
 import { QuoteForm } from '../components/QuoteForm'
+import { SiteImage } from '../components/SiteImage'
 import { Updated } from '../components/Updated'
 import { productById } from '../data/products'
 import { faqPageSchema, productSchema } from '../data/schema'
@@ -54,11 +55,23 @@ export function ProductDetail() {
             </div>
           </div>
           <div className="media-frame">
-            <img src={product.image} alt={product.name} />
+            <SiteImage src={product.image} priority caption sizes="(max-width: 960px) 100vw, 520px" />
           </div>
         </div>
       </section>
-      <section className="section band">
+      {product.packageItems ? (
+        <section className="section band">
+          <div className="container">
+            <h2>What the documented station includes</h2>
+            <ul className="package-list">
+              {product.packageItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+      <section className="section">
         <div className="container split">
           <div>
             <h2>Technical data</h2>
@@ -82,12 +95,80 @@ export function ProductDetail() {
             </ul>
             <div className="gallery">
               {product.gallery.map((src) => (
-                <img key={src} src={src} alt={`${product.shortName} detail`} />
+                <SiteImage key={src} src={src} caption sizes="(max-width: 960px) 50vw, 240px" />
               ))}
             </div>
           </div>
         </div>
       </section>
+      {product.sections?.map((section) => (
+        <section key={section.heading} className="section band">
+          <div className={`container ${section.image ? 'split' : 'narrow prose'}`}>
+            <div>
+              <h2>{section.heading}</h2>
+              {section.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              {section.table ? (
+                <table className="compare-table">
+                  <thead>
+                    <tr>
+                      {section.table.headers.map((header) => (
+                        <th key={header}>{header}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row) => (
+                      <tr key={row.join('-')}>
+                        {row.map((cell) => (
+                          <td key={cell}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+            </div>
+            {section.image ? (
+              <div className="media-frame">
+                <SiteImage src={section.image} caption sizes="(max-width: 960px) 100vw, 520px" />
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ))}
+      {product.wearParts ? (
+        <section className="section">
+          <div className="container">
+            <h2>Wear parts and replacement intervals</h2>
+            <p className="muted">
+              The GCR10 manual lists these torch and wire-feed parts. Regular replacement is specified
+              to keep the weld stable.
+            </p>
+            <table className="compare-table">
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Brand</th>
+                  <th>Spec</th>
+                  <th>Interval</th>
+                </tr>
+              </thead>
+              <tbody>
+                {product.wearParts.map((part) => (
+                  <tr key={part.name}>
+                    <td>{part.name}</td>
+                    <td>{part.brand}</td>
+                    <td>{part.spec}</td>
+                    <td>{part.interval}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
       <section className="section">
         <div className="container split">
           <div>

@@ -25,6 +25,11 @@ export function Privacy() {
             <li>Prepare quotations and technical follow-up</li>
             <li>Improve product pages and documentation</li>
           </ul>
+          <h2>Analytics</h2>
+          <p>
+            This site uses Google Analytics to measure aggregated visit data such as pages viewed and
+            inquiry or WhatsApp clicks. We do not send form contents to analytics.
+          </p>
           <h2>Sharing</h2>
           <p>We do not sell personal information. We use email and WhatsApp when you choose those channels.</p>
           <h2>Contact</h2>

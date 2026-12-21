@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom'
 import { PageMeta } from '../components/PageMeta'
 import { applications } from '../data/applications'
+import { posts } from '../data/blog'
+import { cases, weldSamples } from '../data/cases'
 import { faqs } from '../data/faq'
 import { guides } from '../data/guides'
 import { families, products } from '../data/products'
 import { faqPageSchema } from '../data/schema'
 import { JsonLd } from '../components/JsonLd'
+import { SiteImage } from '../components/SiteImage'
+import { whatsappLink } from '../data/site'
+import { trackEvent } from '../lib/analytics'
 
 const cobotProducts = products.filter((product) => product.family === 'cobot')
 const otherFamilies = families.filter((family) => family.id !== 'cobot')
@@ -41,17 +46,26 @@ export function Home() {
               <Link to="/contact" className="btn btn-primary">
                 Request a cobot quote
               </Link>
-              <Link to="/products/collaborative-welding-robot" className="btn btn-ghost">
-                View cobot stations
+              <Link to="/products" className="btn btn-ghost">
+                View products
               </Link>
+              <a
+                className="btn btn-ghost"
+                href={whatsappLink}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { location: 'home_hero' })}
+              >
+                WhatsApp a photo
+              </a>
             </div>
           </div>
           <div className="hero-media">
-            <img
+            <SiteImage
               src="/images/collaborative-welding-robot-gcr10-1300-station.jpg"
-              alt="EUCHIO GCR10-1300-W collaborative welding robot station"
-              width={800}
-              height={800}
+              priority
+              caption
+              sizes="(max-width: 960px) 100vw, 520px"
             />
           </div>
         </div>
@@ -71,8 +85,9 @@ export function Home() {
             <p>
               A collaborative welding robot is a cobot arm packaged with a welding power source,
               torch, and teaching interface. EUCHIO BotWelding specifies GCR5-910-W for compact
-              fixtures and GCR10-1300-W for a mobile 500 A station. Each quotation names the arm,
-              power source, and torch listed on the product sheet.
+              fixtures and GCR10-1300-W for a mobile 500 A station. The cobot manual places these
+              stations on small-batch, non-standard, and mixed-fixture work. Long structural members
+              move to a teaching-free industrial cell.
             </p>
           </div>
         </div>
@@ -87,7 +102,7 @@ export function Home() {
           <div className="product-grid">
             {cobotProducts.map((product) => (
               <Link key={product.id} to={`/products/${product.id}`} className="product-card">
-                <img src={product.image} alt={product.name} />
+                <SiteImage src={product.image} sizes="(max-width: 960px) 100vw, 360px" />
                 <div className="product-card-body">
                   <div className="eyebrow">{product.code}</div>
                   <h3>{product.name}</h3>
@@ -102,6 +117,35 @@ export function Home() {
       <section className="section band">
         <div className="container">
           <div className="section-head">
+            <div className="eyebrow">Documented cases</div>
+            <h2>Where the manuals show the cells at work</h2>
+            <p>
+              These cases come from the collaborative welding robot manual and the teaching-free
+              brochure. They name the arm, process, and part. They are application records, not
+              unnamed catalogue claims.
+            </p>
+          </div>
+          <div className="card-grid">
+            {cases.slice(0, 3).map((item) => (
+              <article key={item.id} className="card">
+                <SiteImage src={item.image} sizes="(max-width: 960px) 100vw, 360px" />
+                <div className="card-body">
+                  <div className="eyebrow">{item.industry}</div>
+                  <h3>{item.title}</h3>
+                  <p className="muted">{item.summary}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p style={{ marginTop: 20 }}>
+            <Link to="/applications">See applications and cases</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
             <div className="eyebrow">When the cobot is not the fit</div>
             <h2>Industrial cells and handheld laser welders</h2>
             <p>
@@ -113,13 +157,13 @@ export function Home() {
           <div className="card-grid">
             {otherFamilies.map((family) => (
               <Link key={family.id} to={family.path} className="card">
-                <img
+                <SiteImage
                   src={
                     family.id === 'industrial'
-                      ? '/images/teaching-free-industrial-welding-robot-rail-cell.jpg'
+                      ? '/images/teaching-free-welding-robot-ground-rail-cell.jpg'
                       : '/images/fmw-e-air-cooled-handheld-fiber-laser-welding-machine.jpg'
                   }
-                  alt={family.title}
+                  sizes="(max-width: 960px) 100vw, 360px"
                 />
                 <div className="card-body">
                   <h3>{family.title}</h3>
@@ -131,16 +175,16 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section band">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Applications</div>
-            <h2>Where cobot welding stations run</h2>
+            <h2>Industries named on the manuals</h2>
           </div>
           <div className="app-grid">
-            {applications.slice(0, 3).map((item) => (
+            {applications.slice(0, 6).map((item) => (
               <article key={item.id} className="app-card">
-                <img src={item.image} alt={item.title} />
+                <SiteImage src={item.image} sizes="(max-width: 960px) 100vw, 360px" />
                 <div className="app-card-body">
                   <h3>{item.title}</h3>
                   <p className="muted">{item.text}</p>
@@ -154,11 +198,25 @@ export function Home() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Weld samples</div>
+            <h2>Finished seams from the cobot manual</h2>
+          </div>
+          <div className="gallery sample-gallery">
+            {weldSamples.map((item) => (
+              <SiteImage key={item.src} src={item.src} caption sizes="(max-width: 960px) 50vw, 260px" />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section band">
         <div className="container">
           <div className="section-head">
-            <div className="eyebrow">Guides</div>
-            <h2>Buyer guides for cobot welding</h2>
+            <div className="eyebrow">Guides and blog</div>
+            <h2>Buyer guides, then shop notes</h2>
           </div>
           <div className="card-grid">
             {homeGuides.map((guide) => (
@@ -170,6 +228,21 @@ export function Home() {
               </Link>
             ))}
           </div>
+          <div className="card-grid" style={{ marginTop: 20 }}>
+            {posts.slice(0, 3).map((post) => (
+              <Link key={post.slug} to={`/blog/${post.slug}`} className="card">
+                <SiteImage src={post.image} sizes="(max-width: 960px) 100vw, 360px" />
+                <div className="card-body">
+                  <div className="eyebrow">{post.eyebrow}</div>
+                  <h3>{post.title}</h3>
+                  <p className="muted">{post.excerpt}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p style={{ marginTop: 20 }}>
+            <Link to="/blog">Read the blog</Link>
+          </p>
         </div>
       </section>
 

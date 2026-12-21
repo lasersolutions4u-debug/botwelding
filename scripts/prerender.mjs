@@ -30,10 +30,19 @@ function escapeAttr(value) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
-function applyHead(html, meta) {
+function applyHead(html, meta, imageMeta, route) {
   if (!meta) return html
   const url = absoluteUrl(meta.path)
-  const image = absoluteUrl(meta.image || '/images/collaborative-welding-robot-gcr10-1300-station.jpg')
+  const imagePath = meta.image || '/images/collaborative-welding-robot-gcr10-1300-station.jpg'
+  const image = absoluteUrl(imagePath)
+  const record = imageMeta(imagePath)
+  const webp = record.webp || imagePath.replace(/\.jpe?g$/i, '.webp')
+  const preloadLcp =
+    route === '/' ||
+    route.startsWith('/products/') ||
+    route.startsWith('/blog/') ||
+    route === '/contact' ||
+    route.startsWith('/lp/')
   let next = html
   next = next.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
   next = next.replace(
@@ -48,12 +57,24 @@ function applyHead(html, meta) {
   )
   next = next.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escapeAttr(url)}" />`)
   next = next.replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${escapeAttr(image)}" />`)
+  next = next.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${escapeAttr(record.alt)}" />`)
+  next = next.replace(/<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:width" content="${record.width}" />`)
+  next = next.replace(/<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:height" content="${record.height}" />`)
   next = next.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`)
   next = next.replace(
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
     `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`,
   )
   next = next.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeAttr(image)}" />`)
+  next = next.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image:alt" content="${escapeAttr(record.alt)}" />`)
+  if (preloadLcp) {
+    next = next.replace(
+      /<link\s+rel="preload"\s+as="image"\s+href="[^"]*"\s+type="image\/webp"\s*\/>/,
+      `<link rel="preload" as="image" href="${escapeAttr(webp)}" type="image/webp" />`,
+    )
+  } else {
+    next = next.replace(/\s*<link\s+rel="preload"\s+as="image"\s+href="[^"]*"\s+type="image\/webp"\s*\/>/, '')
+  }
   if (meta.noindex) {
     next = next.replace(
       /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/,
@@ -72,17 +93,18 @@ const vite = await createServer({
 
 try {
   const template = await readFile(path.join(distDir, 'index.html'), 'utf8')
-  const [{ render }, { getRouteMeta }, { prerenderRoutes }] = await Promise.all([
+  const [{ render }, { getRouteMeta }, { prerenderRoutes }, { imageRecord }] = await Promise.all([
     vite.ssrLoadModule('/src/entry-server.tsx'),
     vite.ssrLoadModule('/src/data/pageMeta.ts'),
     vite.ssrLoadModule('/src/data/routes.ts'),
+    vite.ssrLoadModule('/src/data/images.ts'),
   ])
 
   for (const route of prerenderRoutes) {
     const appHtml = render(route)
     const meta = getRouteMeta(route)
     let html = template.replace(/<div id="root"><\/div>/, `<div id="root">${appHtml}</div>`)
-    html = applyHead(html, meta)
+    html = applyHead(html, meta, imageRecord, route)
     const outFile = outPathForRoute(route)
     await mkdir(path.dirname(outFile), { recursive: true })
     await writeFile(outFile, html, 'utf8')

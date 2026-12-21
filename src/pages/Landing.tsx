@@ -1,8 +1,10 @@
 import { Link, useParams } from 'react-router-dom'
 import { PageMeta } from '../components/PageMeta'
+import { SiteImage } from '../components/SiteImage'
 import { QuoteForm } from '../components/QuoteForm'
 import { landerBySlug } from '../data/landers'
 import { mailtoLink, site, whatsappLink } from '../data/site'
+import { trackEvent } from '../lib/analytics'
 import { NotFound } from './NotFound'
 
 export function Landing() {
@@ -33,7 +35,14 @@ export function Landing() {
             <p>
               <Link to={lander.productPath}>{lander.productLabel}</Link>
               {' · '}
-              <a href={whatsappLink}>WhatsApp {site.whatsappDisplay}</a>
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { location: 'lp' })}
+              >
+                WhatsApp {site.whatsappDisplay}
+              </a>
             </p>
           </div>
           <div className="lp-form">
@@ -49,7 +58,7 @@ export function Landing() {
             />
           </div>
           <div className="media-frame lp-media">
-            <img src={lander.image} alt={lander.h1} />
+            <SiteImage src={lander.image} priority caption sizes="(max-width: 960px) 100vw, 520px" />
           </div>
         </div>
       </section>

@@ -28,6 +28,7 @@ export function Footer() {
             <Link to="/guides/cobot-vs-industrial-welding-robot">Cobot vs industrial robot</Link>
             <Link to="/guides/how-to-choose-welding-robot">How to choose a cobot</Link>
             <Link to="/guides/teaching-free-welding-robot">Teaching-free robot</Link>
+            <Link to="/blog">Blog</Link>
           </div>
           <div className="footer-col">
             <h3>Contact</h3>

@@ -13,7 +13,7 @@ export const site = {
   origin: 'https://botwelding.com',
   defaultOgImage: '/images/collaborative-welding-robot-gcr10-1300-station.jpg',
   locale: 'en_US',
-  updated: '2026-12-20',
+  updated: '2026-12-21',
 } as const
 
 export const absoluteUrl = (path = '/') => {
@@ -25,15 +25,17 @@ export const absoluteUrl = (path = '/') => {
   return `${site.origin}${normalized}`
 }
 
-export const whatsappLink = `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`
+export const whatsappLink = `https://wa.me/${site.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+  'Hello EUCHIO, I need a collaborative welding robot quote. Material / thickness / photos attached if possible.',
+)}`
 export const mailtoLink = `mailto:${site.email}`
 export const telLink = `tel:${site.phone}`
 
 export const nav = [
-  { to: '/products/collaborative-welding-robot', label: 'Cobot welding' },
   { to: '/products', label: 'Products' },
   { to: '/applications', label: 'Applications' },
   { to: '/guides', label: 'Guides' },
+  { to: '/blog', label: 'Blog' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ] as const

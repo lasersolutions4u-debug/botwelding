@@ -25,6 +25,12 @@ This site is the English B2B catalogue for botwelding.com. Specifications below 
 - Air-cooled laser typical thickness: under 6 mm, material dependent
 - Water-cooled laser typical thickness: under 7 mm, material dependent
 
+## Applications and cases
+
+- [Applications](https://botwelding.com/applications/): cobot and teaching-free industries, plus documented manual cases
+- Cobot cases: sheet-metal laser welding on GCR10-1300; GCR5-910 front-frame line; steel-structure corner fillets; ship fairleads and bollards in AH36, 36 mm
+- Teaching-free layouts: ground rail width ≤1.4 m; inverted rail width ≤3 m; gantry for ship assemblies
+
 ## Guides
 
 - [What is a collaborative welding robot?](https://botwelding.com/guides/what-is-collaborative-welding-robot/)
@@ -33,6 +39,23 @@ This site is the English B2B catalogue for botwelding.com. Specifications below 
 - [Teaching-free welding robot](https://botwelding.com/guides/teaching-free-welding-robot/)
 - [Handheld laser welding machine](https://botwelding.com/guides/handheld-laser-welding-machine/)
 - [Air-cooled vs water-cooled laser welder](https://botwelding.com/guides/air-cooled-vs-water-cooled-laser-welder/)
+
+## Blog
+
+- [Blog](https://botwelding.com/blog/): case notes, drag-teaching process, teaching-free layouts, and GCR10 station setup
+- [Documented cobot welding cases](https://botwelding.com/blog/documented-cobot-welding-cases/)
+- [Drag teaching on the GCR10 cobot station](https://botwelding.com/blog/drag-teaching-on-gcr10-station/)
+- [Teaching-free welding cell layouts](https://botwelding.com/blog/teaching-free-cell-layouts/)
+- [GCR10 station environment and wear parts](https://botwelding.com/blog/gcr10-station-environment-and-wear-parts/)
+
+## Product images
+
+- GCR10-1300-W cobot station: https://botwelding.com/images/collaborative-welding-robot-gcr10-1300-station.jpg
+- GCR5 / cobot cart side view: https://botwelding.com/images/collaborative-welding-robot-station-side.jpg
+- Teaching-free rail cell: https://botwelding.com/images/teaching-free-industrial-welding-robot-rail-cell.jpg
+- Air-cooled FMW-E laser welder: https://botwelding.com/images/fmw-e-air-cooled-handheld-fiber-laser-welding-machine.jpg
+- Water-cooled FMW-E laser welder: https://botwelding.com/images/fmw-water-cooled-handheld-fiber-laser-welding-machine.jpg
+- Image sitemap: https://botwelding.com/sitemap.xml
 
 ## Contact
 

@@ -38,6 +38,18 @@ export function About() {
             welder, the laser source listed on the sheet. You should know what you are buying and
             why it is specified that way.
           </p>
+          <h2>What the manuals say about the work</h2>
+          <p>
+            The collaborative welding robot manual places cobot stations on small-batch,
+            non-standard, and mixed-fixture work. Documented cases include sheet-metal laser
+            welding, front-frame and door-panel stations, steel-structure corner fillets, and ship
+            fairleads and bollards. The teaching-free brochure lists automobiles, ships, steel
+            structures, construction machinery, aerospace, and pipelines for rail and gantry cells.
+          </p>
+          <p>
+            Industrial robots on that comparison fit standardized, high-volume thick plate. Cobots
+            fit flexible small-batch production. We use that split when we recommend a cell.
+          </p>
           <h2>Who we work with</h2>
           <p>
             We serve equipment brands, distributors, and system integrators who need machines
@@ -49,7 +61,7 @@ export function About() {
             Support begins before anything goes wrong: documentation, operator training at
             handover, and spare and wear parts against the bill of materials. On the GCR10 cobot
             station that includes torch nozzles, contact tips, and wire-feed wear parts listed in
-            the product manual.
+            the product manual, with replacement intervals for each item.
           </p>
           <h2>Related equipment around the welding bay</h2>
           <p>

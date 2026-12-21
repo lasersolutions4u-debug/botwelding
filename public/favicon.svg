@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Welding torch on a seam">
+  <rect width="64" height="64" fill="#ffffff"/>
+  <path d="M6.1 47.4 H28.6 V58.6 H6.1 A1.1 1.1 0 0 1 5 57.5 V48.5 A1.1 1.1 0 0 1 6.1 47.4 Z" fill="#121212"/>
+  <path d="M35.4 47.4 H57.9 A1.1 1.1 0 0 1 59 48.5 V57.5 A1.1 1.1 0 0 1 57.9 58.6 H35.4 Z" fill="#121212"/>
+  <path d="M22.4 8.6 L29.2 27.4" stroke="#121212" stroke-width="13.2" stroke-linecap="round"/>
+  <path d="M28.6 25.8 L31 32.4" stroke="#ff3131" stroke-width="12" stroke-linecap="butt"/>
+  <path d="M30.8 31.6 L32 39.4" stroke="#242424" stroke-width="8" stroke-linecap="round"/>
+  <path d="M31.8 38.8 L32 45.2" stroke="#121212" stroke-width="5.4" stroke-linecap="round"/>
+  <polygon points="32,36.8 35.18,45.22 43.6,48.4 35.18,51.58 32,60 28.82,51.58 20.4,48.4 28.82,45.22" fill="#ff3131"/>
+  <circle cx="32" cy="48.4" r="2.6" fill="#ffec96"/>
+  <polygon points="27.27,41.63 25.09,41.73 23.77,43.47 23.67,41.29 21.93,39.97 24.11,39.87 25.43,38.13 25.53,40.31" fill="#ff5c2a"/>
+  <polygon points="42.15,39.12 40.59,40.12 40.28,41.95 39.28,40.39 37.45,40.08 39.01,39.08 39.32,37.25 40.32,38.81" fill="#ff3131"/>
+</svg>

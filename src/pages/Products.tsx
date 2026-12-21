@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { PageMeta } from '../components/PageMeta'
+import { SiteImage } from '../components/SiteImage'
 import { families, products } from '../data/products'
 
 export function Products() {
@@ -19,7 +20,7 @@ export function Products() {
           <p className="lead">
             Start with GCR5 or GCR10 cobot stations. Teaching-free industrial cells and handheld
             laser welders stay listed for long members and thin sheet. Open a model for payload,
-            reach, power, thickness, and the components named on the quotation.
+            reach, power, thickness, package contents, and the components named on the quotation.
           </p>
         </div>
       </section>
@@ -34,7 +35,7 @@ export function Products() {
                   .filter((p) => p.family === family.id)
                   .map((product) => (
                     <Link key={product.id} to={`/products/${product.id}`} className="product-card">
-                      <img src={product.image} alt={product.name} />
+                      <SiteImage src={product.image} sizes="(max-width: 960px) 100vw, 360px" />
                       <div className="product-card-body">
                         <div className="eyebrow">{product.code}</div>
                         <h3>{product.name}</h3>

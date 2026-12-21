@@ -27,4 +27,12 @@ export const faqs = [
     q: 'How do I request a configuration?',
     a: 'Send the material, thickness, joint type, part envelope, and target output to sales@botwelding.com or WhatsApp +86 186 1558 4502. Photos or drawings shorten the reply.',
   },
+  {
+    q: 'What plate thickness does the GCR10 cobot station cover?',
+    a: 'The GCR10 station sheet lists carbon steel and stainless steel from 3 mm to 30 mm, with a bevel required above 12 mm. Wire diameters are 1.0, 1.2, and 1.6 mm. Shielding gas is 100% CO2 or 80% Ar + 20% CO2.',
+  },
+  {
+    q: 'Which industries are named on the welding manuals?',
+    a: 'The cobot manual documents sheet metal, front frames, steel structures, and ship fittings. The teaching-free brochure lists automobiles, ships, steel structures, construction machinery, aerospace, and pipelines.',
+  },
 ]

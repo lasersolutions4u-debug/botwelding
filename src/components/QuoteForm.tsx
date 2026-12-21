@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { trackEvent } from '../lib/analytics'
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'product' | 'message', string>>
 
@@ -59,6 +60,7 @@ export function QuoteForm({
         setFormError(body.error || 'Could not send right now. Please email or WhatsApp us directly.')
         return
       }
+      trackEvent('generate_lead', { method: 'contact_form', product: payload.product })
       navigate('/thank-you')
     } catch {
       setStatus('error')
@@ -70,7 +72,7 @@ export function QuoteForm({
     <form className={`form${compact ? ' form-compact' : ''}`} onSubmit={onSubmit} noValidate>
       <label>
         Name
-        <input name="name" autoComplete="name" required />
+        <input name="name" autoComplete="name" required placeholder="Your name" />
         {errors.name ? <span className="form-error">{errors.name}</span> : null}
       </label>
       <label>
@@ -79,7 +81,7 @@ export function QuoteForm({
       </label>
       <label>
         Email
-        <input name="email" type="email" autoComplete="email" required />
+        <input name="email" type="email" autoComplete="email" required placeholder="Work email" />
         {errors.email ? <span className="form-error">{errors.email}</span> : null}
       </label>
       <label>
@@ -104,11 +106,11 @@ export function QuoteForm({
       </label>
       <label>
         Material / thickness / joint
-        <input name="material" />
+        <input name="material" placeholder="e.g. carbon steel, 8 mm, fillet weld" />
       </label>
       <label>
         Message
-        <textarea name="message" required />
+        <textarea name="message" required placeholder="Part size, joint, and what you want the station to do" />
         {errors.message ? <span className="form-error">{errors.message}</span> : null}
       </label>
       <label className="hp">

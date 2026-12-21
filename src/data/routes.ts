@@ -1,3 +1,4 @@
+import { posts } from './blog'
 import { guides } from './guides'
 import { landers } from './landers'
 import { products } from './products'
@@ -11,6 +12,8 @@ export const prerenderRoutes = [
   '/applications',
   '/guides',
   ...guides.map((g) => `/guides/${g.slug}`),
+  '/blog',
+  ...posts.map((p) => `/blog/${p.slug}`),
   '/about',
   '/faq',
   '/contact',

@@ -4,7 +4,7 @@ import { JsonLd } from '../components/JsonLd'
 import { PageMeta } from '../components/PageMeta'
 import { Updated } from '../components/Updated'
 import { guideBySlug } from '../data/guides'
-import { faqPageSchema } from '../data/schema'
+import { articleSchema, faqPageSchema } from '../data/schema'
 import { NotFound } from './NotFound'
 
 export function Guide() {
@@ -16,6 +16,15 @@ export function Guide() {
     <>
       <PageMeta title={guide.title} description={guide.description} path={`/guides/${guide.slug}`} type="article" />
       <JsonLd id="guide-faq" data={faqPageSchema(guide.faqs)} />
+      <JsonLd
+        id="guide-article"
+        data={articleSchema({
+          title: guide.title,
+          description: guide.description,
+          h1: guide.h1,
+          slug: guide.slug,
+        })}
+      />
       <section className="page-hero">
         <div className="container narrow">
           <Breadcrumbs

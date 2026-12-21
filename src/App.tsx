@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { About } from './pages/About'
 import { Applications } from './pages/Applications'
+import { Blog } from './pages/Blog'
+import { BlogPost } from './pages/BlogPost'
 import { Contact } from './pages/Contact'
 import { Faq } from './pages/Faq'
 import { Family } from './pages/Family'
@@ -28,6 +30,8 @@ export default function App() {
         <Route path="applications" element={<Applications />} />
         <Route path="guides" element={<Guides />} />
         <Route path="guides/:slug" element={<Guide />} />
+        <Route path="blog" element={<Blog />} />
+        <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="about" element={<About />} />
         <Route path="faq" element={<Faq />} />
         <Route path="contact" element={<Contact />} />

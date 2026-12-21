@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { imageRecord } from '../data/images'
 import { absoluteUrl, site } from '../data/site'
 
 type PageMetaProps = {
@@ -43,6 +44,7 @@ export function PageMeta({
     const desc = description ?? site.tagline
     const url = absoluteUrl(path)
     const ogImage = absoluteUrl(image)
+    const ogMeta = imageRecord(image)
 
     document.title = fullTitle
     upsertMeta('name', 'description', desc)
@@ -56,10 +58,15 @@ export function PageMeta({
     upsertMeta('property', 'og:description', desc)
     upsertMeta('property', 'og:url', url)
     upsertMeta('property', 'og:image', ogImage)
+    upsertMeta('property', 'og:image:alt', ogMeta.alt)
+    upsertMeta('property', 'og:image:width', String(ogMeta.width))
+    upsertMeta('property', 'og:image:height', String(ogMeta.height))
+    upsertMeta('property', 'og:image:type', 'image/jpeg')
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', fullTitle)
     upsertMeta('name', 'twitter:description', desc)
     upsertMeta('name', 'twitter:image', ogImage)
+    upsertMeta('name', 'twitter:image:alt', ogMeta.alt)
   }, [title, description, path, image, type, noindex])
 
   return null

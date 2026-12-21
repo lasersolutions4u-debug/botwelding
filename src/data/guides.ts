@@ -88,8 +88,8 @@ export const guides: Guide[] = [
       {
         heading: 'How to choose',
         body: [
-          'If one operator must move the welder between jobs in a day, start with the cobot station.',
-          'If the part is a long beam or a ship assembly, start with the teaching-free rail or gantry cell.',
+          'If one operator must move the welder between jobs in a day, start with the cobot station. The cobot manual places collaborative robots on small-batch, non-standard, and repair work, and notes that payload and continuous welding capacity limit heavy thick-plate production.',
+          'If the part is a long beam or a ship assembly, start with the teaching-free rail or gantry cell. The industrial brochure lists automobiles, ships, steel structures, construction machinery, aerospace, and pipelines.',
         ],
       },
     ],

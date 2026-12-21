@@ -1,3 +1,4 @@
+import { posts } from './blog'
 import { guides } from './guides'
 import { landers } from './landers'
 import { products } from './products'
@@ -51,7 +52,7 @@ export const routeMetaList: RouteMeta[] = [
     path: '/applications',
     title: `Collaborative Welding Robot Applications ${brandSuffix}`,
     description:
-      'Where EUCHIO cobot welding stations fit: mixed frames, short batches, cabinets, and fittings, with industrial cells or laser welders when the envelope changes.',
+      'Where EUCHIO cobot welding stations fit: mixed frames, short batches, cabinets, ship fittings, and steel structures, with industrial cells or laser welders when the envelope changes.',
   },
   {
     path: '/guides',
@@ -63,6 +64,18 @@ export const routeMetaList: RouteMeta[] = [
     path: `/guides/${g.slug}`,
     title: `${g.title} ${brandSuffix}`,
     description: g.description,
+  })),
+  {
+    path: '/blog',
+    title: `Welding Robot Blog ${brandSuffix}`,
+    description:
+      'Notes on EUCHIO collaborative welding robots, teaching-free industrial cells, documented cases, and station setup.',
+  },
+  ...posts.map((p) => ({
+    path: `/blog/${p.slug}`,
+    title: `${p.title} ${brandSuffix}`,
+    description: p.description,
+    image: p.image,
   })),
   {
     path: '/about',
@@ -80,7 +93,7 @@ export const routeMetaList: RouteMeta[] = [
     path: '/contact',
     title: `Request a Cobot Welding Quote ${brandSuffix}`,
     description:
-      'Request an EUCHIO collaborative welding robot quote. Email sales@botwelding.com or WhatsApp +86 186 1558 4502.',
+      'Request an EUCHIO collaborative welding robot quote. Send material, thickness, and a photo. Email sales@botwelding.com or WhatsApp +86 186 1558 4502.',
   },
   {
     path: '/privacy',
