@@ -72,7 +72,7 @@ export function Landing() {
           {' · '}
           <Link to="/privacy">Privacy</Link>
           {' · '}
-          <span>{site.legalName}</span>
+          <a href="https://www.euchio.com/">{site.legalName}</a>
         </div>
       </footer>
     </>
