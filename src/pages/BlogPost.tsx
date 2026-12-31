@@ -4,9 +4,112 @@ import { JsonLd } from '../components/JsonLd'
 import { PageMeta } from '../components/PageMeta'
 import { SiteImage } from '../components/SiteImage'
 import { Updated } from '../components/Updated'
-import { postBySlug } from '../data/blog'
+import { postBySlug, type BlogBlock } from '../data/blog'
 import { articleSchema } from '../data/schema'
 import { NotFound } from './NotFound'
+
+function InlineText({ text }: { text: string }) {
+  const nodes: Array<string | { href: string; label: string } | { bold: string }> = []
+  const pattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+
+  while ((match = pattern.exec(text))) {
+    if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index))
+    const token = match[0]
+    if (token.startsWith('**')) {
+      nodes.push({ bold: token.slice(2, -2) })
+    } else {
+      const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+      if (link) nodes.push({ href: link[2], label: link[1] })
+    }
+    lastIndex = match.index + token.length
+  }
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex))
+
+  return (
+    <>
+      {nodes.map((node, index) => {
+        if (typeof node === 'string') return <span key={index}>{node}</span>
+        if ('bold' in node) return <strong key={index}>{node.bold}</strong>
+        if (node.href.startsWith('http')) {
+          return (
+            <a key={index} className="article-inline-link" href={node.href} rel="noopener noreferrer">
+              {node.label}
+            </a>
+          )
+        }
+        return (
+          <Link key={index} className="article-inline-link" to={node.href}>
+            {node.label}
+          </Link>
+        )
+      })}
+    </>
+  )
+}
+
+function CompareTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
+  return (
+    <table className="compare-table">
+      <thead>
+        <tr>
+          {headers.map((header) => (
+            <th key={header}>{header}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.join('-')}>
+            {row.map((cell) => (
+              <td key={cell}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+function SectionBlocks({ blocks }: { blocks: BlogBlock[] }) {
+  return (
+    <>
+      {blocks.map((block, index) => {
+        if (block.type === 'p') {
+          return (
+            <p key={index}>
+              <InlineText text={block.text} />
+            </p>
+          )
+        }
+        if (block.type === 'ul') {
+          return (
+            <ul key={index}>
+              {block.items.map((item) => (
+                <li key={item}>
+                  <InlineText text={item} />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        if (block.type === 'ol') {
+          return (
+            <ol key={index}>
+              {block.items.map((item) => (
+                <li key={item}>
+                  <InlineText text={item} />
+                </li>
+              ))}
+            </ol>
+          )
+        }
+        return <CompareTable key={index} headers={block.headers} rows={block.rows} />
+      })}
+    </>
+  )
+}
 
 export function BlogPost() {
   const { slug = '' } = useParams()
@@ -56,29 +159,16 @@ export function BlogPost() {
           {post.sections.map((section) => (
             <div key={section.heading} style={{ marginBottom: 32 }}>
               <h2>{section.heading}</h2>
-              {section.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {section.table ? (
-                <table className="compare-table">
-                  <thead>
-                    <tr>
-                      {section.table.headers.map((header) => (
-                        <th key={header}>{header}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {section.table.rows.map((row) => (
-                      <tr key={row.join('-')}>
-                        {row.map((cell) => (
-                          <td key={cell}>{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : null}
+              {section.blocks ? (
+                <SectionBlocks blocks={section.blocks} />
+              ) : (
+                <>
+                  {section.body.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {section.table ? <CompareTable headers={section.table.headers} rows={section.table.rows} /> : null}
+                </>
+              )}
             </div>
           ))}
           <p>
