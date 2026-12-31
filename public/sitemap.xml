@@ -558,6 +558,42 @@
     <image:image>
       <image:loc>https://botwelding.com/images/collaborative-welding-robot-gcr10-cart-station.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/cobot-welding-heavy-frame.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/cobot-welding-heavy-frame.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/collaborative-welding-robot-gcr10-1300-station.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/collaborative-welding-robot-gcr10-1300-station.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/cobot-magnetic-base-mounting-plate.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/cobot-magnetic-base-mounting-plate.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/fmw-e-handheld-laser-welder-workshop-welding.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/fmw-e-handheld-laser-welder-workshop-welding.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/fmw-e-air-cooled-handheld-fiber-laser-welding-machine.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/fmw-e-air-cooled-handheld-fiber-laser-welding-machine.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/teaching-free-welding-robot-gantry-ship-frame.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/teaching-free-welding-robot-gantry-ship-frame.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://botwelding.com/blog/documented-cobot-welding-cases/</loc>
@@ -605,6 +641,78 @@
     </image:image>
     <image:image>
       <image:loc>https://botwelding.com/images/collaborative-welding-robot-gcr10-cart-station.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://botwelding.com/blog/which-parts-suit-a-cobot-welding-cell/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://botwelding.com/images/cobot-welding-heavy-frame.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/cobot-welding-heavy-frame.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://botwelding.com/blog/cobot-welding-system-price-factors/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://botwelding.com/images/collaborative-welding-robot-gcr10-1300-station.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/collaborative-welding-robot-gcr10-1300-station.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://botwelding.com/blog/planning-a-cobot-welding-station/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://botwelding.com/images/cobot-magnetic-base-mounting-plate.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/cobot-magnetic-base-mounting-plate.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://botwelding.com/blog/handheld-laser-welding-vs-tig-thin-sheet/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://botwelding.com/images/fmw-e-handheld-laser-welder-workshop-welding.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/fmw-e-handheld-laser-welder-workshop-welding.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://botwelding.com/blog/handheld-laser-welding-materials-thickness/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://botwelding.com/images/fmw-e-air-cooled-handheld-fiber-laser-welding-machine.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/fmw-e-air-cooled-handheld-fiber-laser-welding-machine.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://botwelding.com/blog/teaching-free-welding-robots-steel-structures-ship-parts/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://botwelding.com/images/teaching-free-welding-robot-gantry-ship-frame.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://botwelding.com/images/teaching-free-welding-robot-gantry-ship-frame.webp</image:loc>
     </image:image>
   </url>
   <url>

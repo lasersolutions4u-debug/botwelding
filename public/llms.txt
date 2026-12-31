@@ -47,6 +47,12 @@ This site is the English B2B catalogue for botwelding.com. Specifications below 
 - [Drag teaching on the GCR10 cobot station](https://botwelding.com/blog/drag-teaching-on-gcr10-station/)
 - [Teaching-free welding cell layouts](https://botwelding.com/blog/teaching-free-cell-layouts/)
 - [GCR10 station environment and wear parts](https://botwelding.com/blog/gcr10-station-environment-and-wear-parts/)
+- [Which Parts Suit a Cobot Welding Cell](https://botwelding.com/blog/which-parts-suit-a-cobot-welding-cell/)
+- [What Goes Into the Price of a Cobot Welding System](https://botwelding.com/blog/cobot-welding-system-price-factors/)
+- [Planning a Cobot Welding Station: Fixtures, Fume Extraction and Power](https://botwelding.com/blog/planning-a-cobot-welding-station/)
+- [Handheld Laser Welding vs TIG for Thin Sheet Metal](https://botwelding.com/blog/handheld-laser-welding-vs-tig-thin-sheet/)
+- [Handheld Laser Welding Machine: Materials and Thickness to Check Before Buying](https://botwelding.com/blog/handheld-laser-welding-materials-thickness/)
+- [Teaching-Free Welding Robots for Steel Structures and Ship Parts](https://botwelding.com/blog/teaching-free-welding-robots-steel-structures-ship-parts/)
 
 ## Product images
 
